@@ -16,7 +16,6 @@ namespace WalletWise.API.Controllers
             _recommendationService = recommendationService;
         }
 
-        // GET: api/recommendations/me
         [HttpGet("me")]
         public async Task<IActionResult> GetMyRecommendations()
         {

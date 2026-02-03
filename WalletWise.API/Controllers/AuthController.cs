@@ -17,9 +17,7 @@ namespace WalletWise.API.Controllers
             _authService = authService;
         }
 
-        /// <summary>
-        /// Register a new user
-        /// </summary>
+       
         [HttpPost("register")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
@@ -36,9 +34,6 @@ namespace WalletWise.API.Controllers
             }
         }
 
-        /// <summary>
-        /// Login with email and password (Step 1: Generates and sends OTP)
-        /// </summary>
         [HttpPost("login")]
         [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(AuthResponseDto))]
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
@@ -55,9 +50,6 @@ namespace WalletWise.API.Controllers
             }
         }
 
-        /// <summary>
-        /// Verify OTP and complete login (Step 2: Returns JWT token)
-        /// </summary>
         [HttpPost("verify-otp")]
         [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(AuthResponseDto))]
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]

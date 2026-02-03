@@ -18,13 +18,8 @@ namespace WalletWise.API.Controllers
             _stockService = stockService;
         }
 
-        /// <summary>
-        /// 🔥 Real-time investment data (Yahoo-backed equities)
-        /// </summary>
-        /// <remarks>
-        /// Public endpoint used by Real-Time Investments page
-        /// </remarks>
-        [AllowAnonymous] // 🔑 IMPORTANT
+        
+        [AllowAnonymous] 
         [HttpGet("realtime")]
         [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(List<InvestmentOptionDto>))]
         public async Task<IActionResult> GetRealTimeInvestmentData(
@@ -48,9 +43,7 @@ namespace WalletWise.API.Controllers
             }
         }
 
-        /// <summary>
-        /// Investment recommendations based on remaining income
-        /// </summary>
+        
         [Authorize]
         [HttpGet("recommendations")]
         public IActionResult GetInvestmentRecommendation(
@@ -81,9 +74,7 @@ namespace WalletWise.API.Controllers
             return Ok(suggestion);
         }
 
-        /// <summary>
-        /// Risk & benefit details for an investment type
-        /// </summary>
+       
         [Authorize]
         [HttpGet("risk-benefit")]
         [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(RiskBenefitDto))]

@@ -24,9 +24,7 @@ namespace WalletWise.API.Controllers
             return int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
         }
 
-        /// <summary>
-        /// Calculate EMI for given loan parameters
-        /// </summary>
+        
         [HttpPost("calculate-emi")]
         [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(EmiResponseDto))]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
@@ -43,9 +41,7 @@ namespace WalletWise.API.Controllers
             }
         }
 
-        /// <summary>
-        /// Calculate investment returns (SIP or Lumpsum)
-        /// </summary>
+        
         [HttpPost("calculate-investment")]
         [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(InvestmentResponseDto))]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]

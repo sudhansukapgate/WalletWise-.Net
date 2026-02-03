@@ -28,13 +28,13 @@ namespace WalletWise.API.Data
         {
             base.OnModelCreating(modelBuilder);
 
-            // User configuration
+           
             modelBuilder.Entity<User>(entity =>
             {
                 entity.HasIndex(e => e.Email).IsUnique();
             });
 
-            // UserRole configuration
+            
             modelBuilder.Entity<UserRole>(entity =>
             {
                 entity.HasOne(ur => ur.User)
@@ -43,7 +43,7 @@ namespace WalletWise.API.Data
                       .OnDelete(DeleteBehavior.Cascade);
             });
 
-            // OTP configuration
+            
             modelBuilder.Entity<Otp>(entity =>
             {
                 entity.HasOne(o => o.User)
@@ -52,7 +52,7 @@ namespace WalletWise.API.Data
                       .OnDelete(DeleteBehavior.Cascade);
             });
 
-            // Loan configuration
+           
             modelBuilder.Entity<Loan>(entity =>
             {
                 entity.HasOne(l => l.User)
@@ -61,7 +61,7 @@ namespace WalletWise.API.Data
                       .OnDelete(DeleteBehavior.Cascade);
             });
 
-            // AmortizationSchedule configuration
+           
             modelBuilder.Entity<AmortizationSchedule>(entity =>
             {
                 entity.HasOne(a => a.Loan)
@@ -70,10 +70,10 @@ namespace WalletWise.API.Data
                       .OnDelete(DeleteBehavior.Cascade);
             });
 
-            // UserOnboardingStatus configuration
+            
             modelBuilder.Entity<UserOnboardingStatus>(entity =>
             {
-                entity.HasKey(e => e.StatusId); // ✅ EXPLICIT KEY
+                entity.HasKey(e => e.StatusId);
 
                 entity.HasOne(e => e.User)
                       .WithMany()
@@ -82,7 +82,7 @@ namespace WalletWise.API.Data
             });
 
 
-            // Investment configuration
+           
             modelBuilder.Entity<Investment>(entity =>
             {
                 entity.HasOne(i => i.User)
@@ -91,7 +91,7 @@ namespace WalletWise.API.Data
                       .OnDelete(DeleteBehavior.Cascade);
             });
 
-            // Income configuration
+            
             modelBuilder.Entity<Income>(entity =>
             {
                 entity.HasOne(i => i.User)
@@ -100,7 +100,7 @@ namespace WalletWise.API.Data
                       .OnDelete(DeleteBehavior.Cascade);
             });
 
-            // Expense configuration
+            
             modelBuilder.Entity<Expense>(entity =>
             {
                 entity.HasOne(e => e.User)
@@ -109,7 +109,7 @@ namespace WalletWise.API.Data
                       .OnDelete(DeleteBehavior.Cascade);
             });
 
-            // FinancialProfile configuration
+            
             modelBuilder.Entity<FinancialProfile>(entity =>
             {
                 entity.HasOne(fp => fp.User)
@@ -142,7 +142,7 @@ namespace WalletWise.API.Data
                 entity.Property(e => e.MaxInvestment).HasPrecision(18, 2);
             });
 
-            // ====== SEED DATA LAST ======
+            
 
             modelBuilder.Entity<EquityStock>().HasData(
                 new EquityStock
@@ -180,7 +180,7 @@ namespace WalletWise.API.Data
             );
 
 
-            // (SipFund + FixedDeposit seed continues)
+            
 
 
             modelBuilder.Entity<SipFund>().HasData(

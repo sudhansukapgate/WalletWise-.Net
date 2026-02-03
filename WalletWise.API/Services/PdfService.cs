@@ -69,7 +69,7 @@ namespace WalletWise.API.Services
                     page.Margin(30);
                     page.DefaultTextStyle(x => x.FontSize(10));
 
-                    // ================= HEADER =================
+                    
                     page.Header().Row(row =>
                     {
                         row.RelativeItem().Column(col =>
@@ -92,10 +92,10 @@ namespace WalletWise.API.Services
                             .FontColor(Colors.Grey.Medium);
                     });
 
-                    // ================= CONTENT =================
+                
                     page.Content().Stack(stack =>
                     {
-                        // ✅ WATERMARK (NO OPACITY, SAFE API)
+                     
                         stack.Item()
                             .AlignCenter()
                             .AlignMiddle()
@@ -112,7 +112,7 @@ namespace WalletWise.API.Services
                             col.Item().Text($"Name: {user.FirstName} {user.LastName}").SemiBold();
                             col.Item().Text($"Email: {user.Email}");
 
-                            // ================= SUMMARY =================
+                          
                             col.Item().Background(Colors.Grey.Lighten4).Padding(10).Column(s =>
                             {
                                 s.Item().Text("Financial Summary").SemiBold().FontSize(13);
@@ -127,7 +127,7 @@ namespace WalletWise.API.Services
                                         : Colors.Red.Darken1);
                             });
 
-                            // ================= EMI vs SAVINGS BAR =================
+                           
                             col.Item().PaddingTop(10).Text("EMI vs Savings").SemiBold();
 
                             DrawBar(col, "Monthly EMI", totalMonthlyEmi, Colors.Red.Lighten2,
@@ -156,7 +156,7 @@ namespace WalletWise.API.Services
                         });
                     });
 
-                    // ================= FOOTER =================
+                   
                     page.Footer().AlignCenter().Text(t =>
                     {
                         t.Span("WalletWise | Confidential | Page ");
@@ -170,7 +170,7 @@ namespace WalletWise.API.Services
             return document.GeneratePdf();
         }
 
-        // ================= HELPERS =================
+       
 
         private static void DrawBar(
             ColumnDescriptor col,

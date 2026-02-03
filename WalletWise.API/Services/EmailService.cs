@@ -78,7 +78,7 @@ namespace WalletWise.API.Services
             {
                 _logger.LogError(ex, "Failed to send OTP email to {Email}", email);
 
-                // Dev fallback (very good design)
+               
                 _logger.LogWarning("OTP for {Email}: {Otp}", email, otpCode);
 
                 return false;

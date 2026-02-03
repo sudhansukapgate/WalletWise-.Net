@@ -16,10 +16,7 @@ namespace WalletWise.API.Controllers
             _yahoo = yahoo;
         }
 
-        // ----------------------------------------------------
-        // 🔹 Get NIFTY 50 stock list from NSE (CLEAN DATA)
-        // URL: GET http://localhost:5000/api/market/nse-list
-        // ----------------------------------------------------
+       
         [HttpGet("nse-list")]
         public async Task<IActionResult> GetNseList()
         {
@@ -57,10 +54,6 @@ namespace WalletWise.API.Controllers
         }
 
 
-        // ----------------------------------------------------
-        // 🔹 Yahoo Finance NSE price endpoint
-        // URL: GET http://localhost:5000/api/market/yahoo/TCS.NS
-        // ----------------------------------------------------
         [HttpGet("yahoo/{symbol}")]
         public async Task<IActionResult> GetYahooQuote(string symbol)
         {

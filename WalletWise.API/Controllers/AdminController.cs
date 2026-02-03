@@ -18,9 +18,7 @@ namespace WalletWise.API.Controllers
             _adminService = adminService;
         }
 
-        /// <summary>
-        /// Get all users (Admin only)
-        /// </summary>
+       
         [HttpGet("users")]
         [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(List<UserDto>))]
         public async Task<IActionResult> GetAllUsers()
@@ -29,9 +27,7 @@ namespace WalletWise.API.Controllers
             return Ok(users);
         }
 
-        /// <summary>
-        /// Get user by ID (Admin only)
-        /// </summary>
+     
         [HttpGet("users/{userId}")]
         [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(UserDto))]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -45,9 +41,7 @@ namespace WalletWise.API.Controllers
             return Ok(user);
         }
 
-        /// <summary>
-        /// Activate a user (Admin only)
-        /// </summary>
+        
         [HttpPost("users/{userId}/activate")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -61,9 +55,7 @@ namespace WalletWise.API.Controllers
             return Ok(new { message = "User activated successfully" });
         }
 
-        /// <summary>
-        /// Deactivate a user (Admin only)
-        /// </summary>
+       
         [HttpPost("users/{userId}/deactivate")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -77,9 +69,7 @@ namespace WalletWise.API.Controllers
             return Ok(new { message = "User deactivated successfully" });
         }
 
-        /// <summary>
-        /// Get aggregated statistics (Admin only)
-        /// </summary>
+        
         [HttpGet("statistics")]
         [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(AdminStatisticsDto))]
         public async Task<IActionResult> GetStatistics()

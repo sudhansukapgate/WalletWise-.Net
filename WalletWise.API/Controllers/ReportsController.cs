@@ -23,9 +23,7 @@ namespace WalletWise.API.Controllers
             return int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
         }
 
-        /// <summary>
-        /// Generate and download financial report as PDF
-        /// </summary>
+        
         [HttpGet("financial-report")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]

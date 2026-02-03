@@ -16,7 +16,7 @@ namespace WalletWise.API.Controllers
             _marketService = marketService;
         }
 
-        // ================= SIP FUNDS (based on monthly amount) =================
+       
         [HttpGet("sip")]
         public async Task<IActionResult> GetSipFunds([FromQuery] decimal monthlyAmount)
         {
@@ -26,7 +26,7 @@ namespace WalletWise.API.Controllers
             return Ok(await _marketService.GetSipFundsAsync(monthlyAmount));
         }
 
-        // ================= EQUITY STOCKS (based on budget) =================
+        
         [HttpGet("equity")]
         public async Task<IActionResult> GetEquityStocks([FromQuery] decimal budget)
         {
@@ -36,7 +36,7 @@ namespace WalletWise.API.Controllers
             return Ok(await _marketService.GetEquityStocksAsync(budget));
         }
 
-        // ================= FIXED DEPOSITS =================
+        
         [HttpGet("fd")]
         public async Task<IActionResult> GetFDs([FromQuery] decimal amount)
         {
@@ -46,11 +46,7 @@ namespace WalletWise.API.Controllers
             return Ok(await _marketService.GetFixedDepositsAsync(amount));
         }
 
-        // ================= 🔥 PRICE / NAV ENDPOINTS (NEW) =================
-
-        /// <summary>
-        /// Get current equity prices (simulated market data)
-        /// </summary>
+        
         [HttpGet("equity/prices")]
         public IActionResult GetEquityPrices()
         {
@@ -62,9 +58,7 @@ namespace WalletWise.API.Controllers
             });
         }
 
-        /// <summary>
-        /// Get SIP NAV values (simulated market data)
-        /// </summary>
+        
         [HttpGet("sip/nav")]
         public IActionResult GetSipNav()
         {

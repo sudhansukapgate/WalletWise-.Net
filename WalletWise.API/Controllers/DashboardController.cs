@@ -24,9 +24,7 @@ namespace WalletWise.API.Controllers
             return int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
         }
 
-        /// <summary>
-        /// Get user financial dashboard
-        /// </summary>
+        
         [HttpGet]
         [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(DashboardDto))]
         public async Task<IActionResult> GetDashboard()
@@ -36,9 +34,7 @@ namespace WalletWise.API.Controllers
             return Ok(dashboard);
         }
 
-        /// <summary>
-        /// Get available amount for investment after EMI deduction
-        /// </summary>
+      
         [HttpGet("available-for-investment")]
         [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(decimal))]
         public async Task<IActionResult> GetAvailableForInvestment()

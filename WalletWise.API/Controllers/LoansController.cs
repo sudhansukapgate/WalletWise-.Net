@@ -24,9 +24,7 @@ namespace WalletWise.API.Controllers
             return int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
         }
 
-        /// <summary>
-        /// Get all loans for the authenticated user
-        /// </summary>
+       
         [HttpGet]
         [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(List<LoanDto>))]
         public async Task<IActionResult> GetLoans()
@@ -36,9 +34,7 @@ namespace WalletWise.API.Controllers
             return Ok(loans);
         }
 
-        /// <summary>
-        /// Get a specific loan by ID
-        /// </summary>
+        
         [HttpGet("{loanId}")]
         [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(LoanDto))]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -53,9 +49,7 @@ namespace WalletWise.API.Controllers
             return Ok(loan);
         }
 
-        /// <summary>
-        /// Create a new loan
-        /// </summary>
+        
         [HttpPost]
         [ProducesResponseType(StatusCodes.Status201Created, Type = typeof(LoanDto))]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
@@ -73,9 +67,7 @@ namespace WalletWise.API.Controllers
             }
         }
 
-        /// <summary>
-        /// Update an existing loan
-        /// </summary>
+        
         [HttpPut("{loanId}")]
         [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(LoanDto))]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
@@ -98,9 +90,7 @@ namespace WalletWise.API.Controllers
             }
         }
 
-        /// <summary>
-        /// Delete a loan
-        /// </summary>
+        
         [HttpDelete("{loanId}")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -115,9 +105,7 @@ namespace WalletWise.API.Controllers
             return Ok(new { message = "Loan deleted successfully" });
         }
 
-        /// <summary>
-        /// Get amortization schedule for a loan
-        /// </summary>
+       
         [HttpGet("{loanId}/amortization")]
         [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(EmiResponseDto))]
         [ProducesResponseType(StatusCodes.Status404NotFound)]

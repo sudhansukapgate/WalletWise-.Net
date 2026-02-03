@@ -575,16 +575,13 @@ namespace WalletWise.API.Migrations
                     b.Property<bool>("ExpensesEntered")
                         .HasColumnType("bit");
 
-                    b.Property<bool>("InvestmentSelected")
-                        .HasColumnType("bit");
-
                     b.Property<bool>("LoansEntered")
                         .HasColumnType("bit");
 
                     b.Property<bool>("SalaryEntered")
                         .HasColumnType("bit");
 
-                    b.Property<int?>("SelectedInvestmentType")
+                    b.Property<int>("SelectedInvestmentType")
                         .HasColumnType("int");
 
                     b.Property<int>("UserId")
@@ -592,8 +589,7 @@ namespace WalletWise.API.Migrations
 
                     b.HasKey("StatusId");
 
-                    b.HasIndex("UserId")
-                        .IsUnique();
+                    b.HasIndex("UserId");
 
                     b.ToTable("UserOnboardingStatuses");
                 });

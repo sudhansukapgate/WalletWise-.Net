@@ -26,9 +26,7 @@ namespace WalletWise.API.Controllers
             return int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
         }
 
-        /// <summary>
-        /// Get risk and benefits for investment type selection (before completing onboarding)
-        /// </summary>
+       
         [HttpGet("risk-benefit")]
         [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(RiskBenefitDto))]
         public async Task<IActionResult> GetRiskBenefit([FromQuery] InvestmentType investmentType, [FromServices] IStockService stockService)
@@ -44,9 +42,7 @@ namespace WalletWise.API.Controllers
             }
         }
 
-        /// <summary>
-        /// Complete onboarding wizard - Financial setup
-        /// </summary>
+       
         [HttpPost("complete")]
         [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(OnboardingResponseDto))]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]

@@ -1,7 +1,7 @@
 import axios from 'axios';
 import { getToken, removeToken } from '../utils/auth';
 
-// ✅ PROXY-BASED AXIOS
+// PROXY-BASED AXIOS
 const api = axios.create({
   baseURL: '/api',   // 👈 THIS IS THE KEY
   headers: {
